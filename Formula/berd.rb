@@ -3,13 +3,12 @@ class Berd < Formula
 
   desc "Render Blender scenes into videos on Modal, driven from an AI client"
   homepage "https://pypi.org/project/berd/"
-  url "https://files.pythonhosted.org/packages/source/b/berd/berd-0.1.0.tar.gz"
+  url "https://files.pythonhosted.org/packages/e7/b7/a7b7242fb37e6d96e1d56e5996a52f294caec0125dcfae74be6d85ffb661/berd-0.1.0.tar.gz"
   sha256 "452cb9700f9d0c08c8b65358727d4703f87c637530dbf363cfd286aa50a6d4a2"
   license "GPL-3.0-or-later"
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
-  depends_on "ffmpeg"
   depends_on "jpeg-turbo"
   depends_on "openssl@4"
   depends_on "python@3.13"
@@ -322,6 +321,10 @@ class Berd < Formula
         brew install --cask blender@lts
       set BERD_BLENDER to its executable:
         /Applications/Blender.app/Contents/MacOS/Blender
+
+      A job that renders on Modal needs nothing more. Only a job that renders
+      on this machine needs ffmpeg:
+        brew install ffmpeg
     EOS
   end
 
