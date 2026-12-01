@@ -3,17 +3,9 @@ class Berd < Formula
 
   desc "Render Blender scenes into videos on Modal, driven from an AI client"
   homepage "https://pypi.org/project/berd/"
-  url "https://files.pythonhosted.org/packages/e7/b7/a7b7242fb37e6d96e1d56e5996a52f294caec0125dcfae74be6d85ffb661/berd-0.1.0.tar.gz"
-  sha256 "452cb9700f9d0c08c8b65358727d4703f87c637530dbf363cfd286aa50a6d4a2"
+  url "https://files.pythonhosted.org/packages/79/fb/05221970a5626d57b3bd012b27af5ec1fa9507a9072dced052425fb4ead5/berd-0.1.1.tar.gz"
+  sha256 "b61dd2cfac242c99135312028bb0b8ab2efb6cf43b142fbbc672cff321f7f86a"
   license "GPL-3.0-or-later"
-
-  bottle do
-    root_url "https://github.com/strazan/homebrew-tap/releases/download/berd-0.1.0"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "31c7c55fa9d98e07024ff8cf8e9430a42d4de537a5a891f1cb328146c0816ede"
-    sha256 cellar: :any, arm64_sequoia: "1338a0c7743a7d363634638c62622f4da03b886bfcdc07af7da17505439ad215"
-    sha256 cellar: :any, x86_64_linux:  "0edc9fd132f1e13bc64123d978fd46cb9c884da91286438166109dbc48a05456"
-  end
 
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
@@ -321,9 +313,8 @@ class Berd < Formula
     <<~EOS
       Run once:
         berd setup
-      It signs this machine in to Modal, registers berd with Cursor and Claude,
-      and finds Blender 5.2.5 or downloads it. Homebrew does not install
-      Blender with berd.
+      It signs this machine in to Modal, and finds Blender 5.2.5 or downloads
+      it. Homebrew does not install Blender with berd.
 
       To use a Blender of your own instead, such as the one of
         brew install --cask blender@lts
