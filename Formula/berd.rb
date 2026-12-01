@@ -7,6 +7,14 @@ class Berd < Formula
   sha256 "452cb9700f9d0c08c8b65358727d4703f87c637530dbf363cfd286aa50a6d4a2"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://github.com/strazan/homebrew-tap/releases/download/berd-0.1.0"
+    rebuild 1
+    sha256 cellar: :any, arm64_tahoe:   "31c7c55fa9d98e07024ff8cf8e9430a42d4de537a5a891f1cb328146c0816ede"
+    sha256 cellar: :any, arm64_sequoia: "1338a0c7743a7d363634638c62622f4da03b886bfcdc07af7da17505439ad215"
+    sha256 cellar: :any, x86_64_linux:  "0edc9fd132f1e13bc64123d978fd46cb9c884da91286438166109dbc48a05456"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   depends_on "jpeg-turbo"
